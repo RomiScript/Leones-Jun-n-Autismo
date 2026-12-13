@@ -39,6 +39,7 @@ function Navbar() {
           <li><button onClick={() => irA("actividades")}>Actividades</button></li>
           <li><button onClick={() => irA("proyectos")}>Autismo en Movimiento</button></li>
           <li><button onClick={() => irA("contacto")} className="btn-nav">Contacto</button></li>
+          <li><a href="https://socios.leonesjuninautismo.org" onClick={() => setOpen(false)}>Ingreso socios</a></li>
         </ul>
       </div>
     </nav>
