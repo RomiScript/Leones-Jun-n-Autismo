@@ -17,17 +17,25 @@
     flex-direction: column;
     align-items: center;
     gap: 24px;        /* <-- esto separa todos los elementos entre sí */
-    padding: 40px 20px;
+    /* arriba deja lugar a la barra de navegación, que va superpuesta */
+    padding: 120px 0 72px;
+}
+
+.hero-text img {
+    width: clamp(140px, 30vw, 200px);
+    height: auto;
 }
 
 .hero-text h1 {
-    font-size: 50px;
+    font-size: clamp(2rem, 6vw, 3.25rem);
     font-weight: 600;
+    line-height: 1.15;
     margin: 0;
 }
 
 .hero-text h2 {
-    font-size: 1.4rem;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);
+    line-height: 1.4;
     font-weight: 400;
     margin: 0;
 }
@@ -46,8 +54,9 @@
     color: black;
     text-decoration: none;
     font-size: 1rem;
-    
-   
+    line-height: 1.3;
+    text-align: center;
+    max-width: 100%;
 }
 
 .btn:hover {

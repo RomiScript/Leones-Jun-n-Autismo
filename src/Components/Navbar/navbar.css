@@ -163,12 +163,3 @@ html {
     font-size: 18px !important;
   }
 }
-
-/* ===== SECTIONS ===== */
-
-.section {
-  min-height: 100vh;
-  padding: 80px 20px;
-  background: #f4f4f4;
-  color: #333;
-}

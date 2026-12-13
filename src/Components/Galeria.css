@@ -1,14 +1,15 @@
 .galeria-container {
-  padding: 40px 20px;
+  /* arriba deja lugar a la barra de navegación, que va superpuesta */
+  padding: 120px 20px 72px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .galeria-titulo {
- margin-top: 20px;
   text-align: center;
-  margin-bottom: 30px;
-  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 32px;
+  font-size: clamp(1.6rem, 4vw, 2rem);
 }
 
 .galeria-grid {

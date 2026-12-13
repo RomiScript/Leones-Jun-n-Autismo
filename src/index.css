@@ -7,8 +7,33 @@
     box-sizing: border-box;
     font-family: "Outfit", sans-serif;
 }
+/* ===========================================
+   Escala de espacios y medidas comunes
+=========================================== */
+:root {
+    --gutter: 20px;                              /* margen lateral mínimo */
+    --content-width: 860px;                      /* ancho máximo del texto */
+    --section-space: clamp(56px, 9vw, 104px);    /* aire arriba/abajo de cada sección */
+    --space-xs: 8px;
+    --space-s: 16px;
+    --space-m: 24px;
+    --space-l: 40px;
+    --radius: 12px;
+    --text-color: #444;
+    --title-color: #212121;
+    --bg: #f5f5f5;
+    --bg-alt: #ffffff;
+}
+html {
+    scroll-behavior: smooth;
+}
 body {
-    background-color: #f5f5f5;
+    background-color: var(--bg);
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+}
+img {
+    max-width: 100%;
 }
 a{
     text-decoration: none;
@@ -37,131 +62,68 @@ a{
     width: 20px;
     margin-left: 10px;
 }
-.us-text {
-    text-align: center;
-    padding-bottom: 10px;
-
-}
-.us-text-p {
-  font-size: 1.25rem;
-  line-height: 1.8;
-  color: #444;
-  max-width: 850px;
-  margin: 0 auto 2.5rem auto;
-  vertical-align: top;
-  flex: 1;
-}
-
 /* ===========================================
-   🖼️ IMÁGENES DE REMERAS (LADO A LADO)
+   Secciones de la página de inicio
 =========================================== */
-.us-images-container {
-  display: flex;       /* ✨ Hace que las imágenes se alineen horizontalmente */
-  justify-content: center; /* ✨ Centra las imágenes */
-  align-items: center; /* ✨ Alinea verticalmente */
-  gap: 20px;           /* ✨ Espacio entre imágenes */
-  width: 100%;
-  margin-top: 20px;
-  flex-wrap: wrap;     /* ✨ Para que en móviles se apilen si es necesario */
+.section {
+    padding: var(--section-space) var(--gutter);
+    background: var(--bg);
 }
-
-.us-img-2 {
-  display: block;      /* ✨ Eliminamos inline-block (no funciona bien con flex) */
-  width: 45%;          /* ✨ 45% + 45% = 90% (deja espacio para el gap) */
-  height: auto;        /* ✨ Mantiene proporciones originales */
-  border-radius: 10px;
-  margin: 0;           /* ✨ Eliminamos los márgenes que rompían el diseño */
+.section-alt {
+    background: var(--bg-alt);
 }
-
-/* 📱 Responsive para móviles */
-@media (max-width: 768px) {
-  .us-images-container {
-    flex-direction: column; /* ✨ En móviles se apilan verticalmente */
-    align-items: center;
-  }
-  
-  .us-img-2 {
-    width: 80%; /* ✨ Más ancho en móvil */
-    margin-bottom: 15px;
-  }
+.section-inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
 }
-
-/* ===========================================
-   🧹 OTROS AJUSTES (para evitar conflictos)
-=========================================== */
-.us-text-p {
-  font-size: 1.25rem;
-  line-height: 1.8;
-  color: #444;
-  max-width: 850px;
-  margin: 0 auto 2.5rem auto;
-  vertical-align: top;
-  /* ✨ Eliminamos flex:1 (rompía el layout) */
-}
-
-/* 🖼️ Imágenes de Nosotros (ajuste menor) */
-.us-img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  margin: 20px 0; /* ✨ Más espacio arriba/abajo */
-}
-.us-img {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-}
-
-.proyectos-text {
+.section-title {
+    color: var(--title-color);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
     text-align: center;
-    padding-bottom: 10px;
-
-    
+    margin-bottom: var(--space-m);
 }
-.proyectos-text-p {
-
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: #444;
-  max-width: 850px;
-  margin: 0 auto 2.5rem auto;
-
+.section-text {
+    font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+    line-height: 1.75;
+    color: var(--text-color);
+    margin-bottom: var(--space-l);
 }
-.proyectos-img {
+.section-img {
     display: block;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: auto;
     width: 100%;
     height: auto;
-    border-radius: 10px;
-    flex: 1;
-    padding-top: 5px;
+    border-radius: var(--radius);
+}
+.section-actions {
+    display: flex;
+    justify-content: center;
+    margin: calc(var(--space-l) * -0.5) 0 var(--space-l);
 }
 
-.actividades {
-    text-align: center;
+/* Musculosas: dos fotos lado a lado, apiladas en celular */
+.us-images-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+}
+@media (max-width: 600px) {
+    .us-images-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-s);
+    }
 }
 
-.text-actividades {
-  font-size: 1.25rem;
-  line-height: 1.8;
-  color: #444;
-  max-width: 850px;
-  margin: 0 auto 2.5rem auto;
-  vertical-align: top;
-  flex: 1;
-}
-.actividades-img {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-}
+/* ===========================================
+   Botones secundarios
+=========================================== */
 .btn-2 {
     background: #212121;
     color: white;
-    padding: 10px 20px;
-    font-size: 14px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    line-height: 1.2;
     border-radius: 30px;
     cursor: pointer;
     border: 0;
@@ -169,28 +131,69 @@ a{
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-left: 15px;   
-    margin-top: 10px;    
+    text-align: center;
+    transition: background 0.2s ease;
 }
+.btn-2:hover {
+    background: #3a3a3a;
+}
+
+/* ===========================================
+   Footer / contacto
+=========================================== */
+.footer {
+    background: #212121;
+    color: #f1f1f1;
+    padding: var(--section-space) var(--gutter) calc(var(--section-space) + 24px);
+}
+.footer-inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    text-align: center;
+}
+.footer-title {
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: var(--space-l);
+}
+.footer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+}
+.footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    padding: 6px 0;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+    word-break: break-word;
+}
+.footer-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+.footer-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    object-fit: contain;
+    font-size: 20px;
+    line-height: 22px;
+    text-align: center;
+}
+
+/* ===========================================
+   Formulario de contacto (componente ContactForm)
+=========================================== */
 .form {
     text-align: center;
     padding-bottom: 10px;
     padding-left: 20px;
-}
-.contact-text {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 8px 0;
-}
-
-.icon-socials {
- width: 20px;
-  height: 20px;
-}
-.icon-p {
-  display: flex;
-  align-items: center;  
-  gap: 8px;             
-  margin: 8px 0;
 }
